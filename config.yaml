@@ -1,0 +1,46 @@
+# =========================
+# Project Configuration
+# =========================
+
+project:
+  name: "Retail Sales Forecasting & Inventory Optimization"
+  version: "1.0"
+
+# =========================
+# Data Paths
+# =========================
+paths:
+  raw_data: "data/raw/walmart_sales.csv"
+  processed_data: "data/processed/cleaned_sales.csv"
+  forecast_output: "outputs/forecasts.csv"
+  inventory_output: "outputs/inventory_report.csv"
+  plots_dir: "outputs/plots/"
+  eda_plots_dir: "images/eda_plots/"
+
+# =========================
+# Preprocessing
+# =========================
+preprocessing:
+  drop_negative_sales: true
+  fill_method: "ffill_bfill"   # options: ffill, bfill, ffill_bfill
+
+# =========================
+# Forecasting
+# =========================
+forecasting:
+  model_type: "rolling_average"
+  window_size: 7   # days
+
+# =========================
+# Inventory Parameters
+# =========================
+inventory:
+  lead_time: 7
+  service_level_z: 1.65   # ~95% service level
+
+# =========================
+# Visualization
+# =========================
+visualization:
+  save_plots: true
+  show_plots: true
